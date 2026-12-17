@@ -129,7 +129,7 @@ html[data-theme="light"] .bison-intro {
   will-change: transform, opacity;
 }
 .intro-piece img {
-  width: 100%; height: 100%; object-fit: contain; display: block;
+  width: 100%; height: 100%; object-fit: contain; display: block; filter: url(#bison-knockout-white);
   /* Crop out only the old outer ring; retain the original bison and wooden house. */
   clip-path: polygon(8% 36%, 9% 28%, 14% 21%, 24% 15%, 28% 15%, 28% 25%, 36% 25%, 44% 23%, 47% 15%, 50% 14%, 57% 18%, 62% 21%, 80% 21%, 86% 25%, 90% 31%, 91% 39%, 88% 43%, 93% 50%, 94% 58%, 92% 66%, 88% 73%, 81% 77%, 34% 78%, 28% 72%, 22% 64%, 18% 51%, 17% 45%, 8% 43%);
 }

@@ -63,17 +63,17 @@ export default function Navbar({ theme, themeMode, onToggleTheme, onUseSystemThe
             href="#hero"
             onClick={() => handleLinkClick('hero')}
             whileTap={PRESS_TAP}
-            className="glass-obsidian pointer-events-auto flex items-center gap-2.5 rounded-full border border-white/10 py-1.5 pr-4 pl-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-colors hover:border-[#C87A32]/40"
+            className="glass-obsidian pointer-events-auto flex items-center gap-1.5 sm:gap-2.5 rounded-full border border-white/10 py-1 pr-2.5 sm:pr-4 pl-1 shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-colors hover:border-[#C87A32]/40"
           >
-            <div className="h-8 w-8 overflow-hidden rounded-full border border-[#C87A32]/50 bg-white p-0.5">
+            <div className="h-11 w-11 sm:h-12 sm:w-12 shrink-0 overflow-hidden rounded-full border border-[#C87A32]/50 bg-white">
               <img
                 src={BRAND.logos.mark}
                 alt="Bison Interiors"
-                className="h-full w-full rounded-full object-contain"
+                className="h-full w-full object-contain scale-[1.12]"
               />
             </div>
             <div className="leading-none">
-              <span className="font-display text-sm font-bold tracking-tight text-[#FAF7F2]">
+              <span className="font-display text-xs sm:text-sm font-bold tracking-tight text-[#FAF7F2]">
                 Bison <span className="text-[#E29D52]">Interiors</span>
               </span>
             </div>

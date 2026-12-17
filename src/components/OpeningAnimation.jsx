@@ -45,6 +45,15 @@ export default function OpeningAnimation({ onFinish }) {
       <div className="intro-scene" aria-hidden="true">
         <div className="intro-drafting">
           <svg viewBox="0 0 500 500" fill="none">
+            <defs>
+              <filter id="bison-knockout-white" colorInterpolationFilters="sRGB">
+                <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.3333 -0.3333 -0.3334 0 1" />
+                <feComponentTransfer result="inkMask">
+                  <feFuncA type="linear" slope="10" intercept="-0.28" />
+                </feComponentTransfer>
+                <feComposite in="SourceGraphic" in2="inkMask" operator="in" />
+              </filter>
+            </defs>
             <path className="intro-draft-path" pathLength="1" d="M35 250H465 M250 35V465 M70 70H430V430H70Z M70 70L430 430 M430 70L70 430" />
             <path className="intro-roof-path" pathLength="1" d="M210 279L335 164L462 279 M241 250V354H438V251 M328 257H373V302H328Z M350 257V302 M328 279H373" />
             <path className="intro-tick-path" pathLength="1" d="M18 35H66M35 18V66M434 35H482M465 18V66M18 465H66M35 434V482M434 465H482M465 434V482" />
