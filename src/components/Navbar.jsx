@@ -4,7 +4,7 @@ import {
   AnimatePresence,
   useReducedMotion,
 } from 'framer-motion';
-import { Phone, Mail, Menu, X } from 'lucide-react';
+import { Phone, Mail, Menu, X, Sun, Moon } from 'lucide-react';
 import { BRAND } from '../data/bisonData';
 import { SPRING_SHEET, SPRING_UI, PRESS_TAP, triggerTactilePulse } from '../utils/springs';
 
@@ -18,7 +18,7 @@ const NAV_LINKS = [
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ theme, onToggleTheme }) {
   const prefersReduced = useReducedMotion();
   const [activeId, setActiveId] = useState('hero');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -92,7 +92,7 @@ export default function Navbar() {
                   href={link.href}
                   whileTap={PRESS_TAP}
                   onClick={() => handleLinkClick(link.id)}
-                  className={`relative rounded-full px-4 py-2 text-[13px] font-medium tracking-[-0.01em] transition-colors duration-200 ${
+                  className={`relative rounded-full px-3 py-2 text-[13px] xl:px-4 font-medium tracking-[-0.01em] transition-colors duration-200 ${
                     isActive ? 'text-white' : 'text-[#9CA3AF] hover:text-[#E5E7EB]'
                   }`}
                 >
@@ -111,6 +111,18 @@ export default function Navbar() {
 
           {/* Right Compact Call Capsule */}
           <div className="pointer-events-auto flex items-center gap-2">
+            <motion.button
+              type="button"
+              whileTap={PRESS_TAP}
+              onClick={onToggleTheme}
+              aria-label="Dark mode"
+              aria-pressed={theme === 'dark'}
+              title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="glass-obsidian flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/12 text-[#F5EFE6] shadow-lg transition-colors hover:border-[#E29D52] focus-visible:outline-2 focus-visible:outline-[#E29D52]"
+            >
+              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </motion.button>
+
             <motion.a
               href={`tel:${BRAND.phoneRaw}`}
               whileTap={PRESS_TAP}
@@ -152,7 +164,7 @@ export default function Navbar() {
                 setMobileOpen(false);
               }
             }}
-            className="glass-obsidian fixed inset-x-4 top-[68px] z-40 rounded-3xl border border-white/12 p-4 shadow-2xl lg:hidden"
+            className="glass-obsidian mobile-nav fixed inset-x-4 top-[68px] z-40 rounded-3xl border border-white/12 p-4 shadow-2xl lg:hidden"
           >
             <div className="flex flex-col gap-1.5">
               {NAV_LINKS.map((link) => {

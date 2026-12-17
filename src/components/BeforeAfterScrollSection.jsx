@@ -375,10 +375,10 @@ export default function BeforeAfterScrollSection() {
             </GpuSplitLayer>
           )}
 
-          <div className="pointer-events-none absolute top-4 left-4 z-20 rounded-full bg-[#0B0907]/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#E29D52]">
+          <div className="pointer-events-none absolute top-4 left-4 z-20 theme-photo rounded-full bg-[#0B0907]/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#E29D52]">
             After
           </div>
-          <div className="pointer-events-none absolute top-4 right-4 z-20 rounded-full bg-[#0B0907]/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#CFC6BA]">
+          <div className="pointer-events-none absolute top-4 right-4 z-20 theme-photo rounded-full bg-[#0B0907]/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#CFC6BA]">
             Before
           </div>
 

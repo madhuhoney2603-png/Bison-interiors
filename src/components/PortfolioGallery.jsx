@@ -127,11 +127,11 @@ export default function PortfolioGallery() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B0907]/90 via-transparent to-transparent" />
 
-                  <div className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#0B0907]/80 text-[#E29D52] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                  <div className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center theme-photo rounded-full bg-[#0B0907]/80 text-[#E29D52] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     <Maximize2 className="h-4 w-4" />
                   </div>
 
-                  <div className="absolute bottom-0 left-0 right-0 p-5">
+                  <div className="theme-photo absolute bottom-0 left-0 right-0 p-5">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E29D52]">
                       {item.category}
                     </span>
@@ -184,7 +184,7 @@ export default function PortfolioGallery() {
                 whileTap={PRESS_TAP}
                 onClick={() => setLightboxItem(null)}
                 aria-label="Close Preview"
-                className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#0B0907]/90 text-[#FAF7F2] hover:border-[#E29D52]"
+                className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center theme-photo rounded-full border border-white/20 bg-[#0B0907]/90 text-[#FAF7F2] hover:border-[#E29D52]"
               >
                 <X className="h-5 w-5" />
               </motion.button>
@@ -209,7 +209,7 @@ export default function PortfolioGallery() {
                   whileTap={PRESS_TAP}
                   onClick={showPrev}
                   aria-label="Previous"
-                  className="absolute top-1/2 left-4 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#0B0907]/85 text-[#FAF7F2] hover:text-[#E29D52]"
+                  className="absolute top-1/2 left-4 flex h-10 w-10 -translate-y-1/2 items-center justify-center theme-photo rounded-full bg-[#0B0907]/85 text-[#FAF7F2] hover:text-[#E29D52]"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </motion.button>
@@ -218,7 +218,7 @@ export default function PortfolioGallery() {
                   whileTap={PRESS_TAP}
                   onClick={showNext}
                   aria-label="Next"
-                  className="absolute top-1/2 right-4 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#0B0907]/85 text-[#FAF7F2] hover:text-[#E29D52]"
+                  className="absolute top-1/2 right-4 flex h-10 w-10 -translate-y-1/2 items-center justify-center theme-photo rounded-full bg-[#0B0907]/85 text-[#FAF7F2] hover:text-[#E29D52]"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </motion.button>
