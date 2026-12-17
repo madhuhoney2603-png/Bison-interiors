@@ -3,14 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <script>
-      const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      let themeMode = 'system';
-      try {
-        const saved = localStorage.getItem('bison-theme-override');
-        if (saved === 'dark' || saved === 'light') themeMode = saved;
-      } catch {}
-      document.documentElement.dataset.themeMode = themeMode;
-      document.documentElement.dataset.theme = themeMode === 'system' ? systemTheme : themeMode;
+      document.documentElement.dataset.themeMode = 'system';
+      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bison Interiors — Wood & Aluminium Works | Master Carpentry & Turnkey Interiors</title>
@@ -25,7 +19,7 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/assets/index-mI6xEwq5.js"></script>
+    <script type="module" crossorigin src="/assets/index-Dmnmtk8Y.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CSocLDnZ.css">
   </head>
   <body class="bg-[#0B0907] text-[#F5EFE6] antialiased selection:bg-[#C87A32]/30 selection:text-[#FAF7F2]">

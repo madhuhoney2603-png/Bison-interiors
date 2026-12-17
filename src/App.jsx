@@ -12,7 +12,7 @@ import Footer from './components/Footer';
 import OpeningAnimation from './components/OpeningAnimation';
 
 export default function App() {
-  const [themeMode, setThemeMode] = useState(() => document.documentElement.dataset.themeMode || 'system');
+  const [themeMode, setThemeMode] = useState('system');
   const [systemTheme, setSystemTheme] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   const theme = themeMode === 'system' ? systemTheme : themeMode;
   const [showIntro, setShowIntro] = useState(() =>
@@ -32,16 +32,15 @@ export default function App() {
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.themeMode = themeMode;
-    try {
-      if (themeMode === 'system') localStorage.removeItem('bison-theme-override');
-      else localStorage.setItem('bison-theme-override', themeMode);
-    } catch {}
   }, [theme, themeMode]);
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#0B0907] text-[#F5EFE6]" inert={showIntro ? true : undefined}>
-        <Navbar theme={theme} themeMode={themeMode} onToggleTheme={() => setThemeMode(theme === 'light' ? 'dark' : 'light')} onUseSystemTheme={() => setThemeMode('system')} />
+        <Navbar theme={theme} onToggleTheme={() => {
+          const next = theme === 'light' ? 'dark' : 'light';
+          setThemeMode(next === systemTheme ? 'system' : next);
+        }} />
         <main>
           <HeroSection />
           <BeforeAfterScrollSection />
