@@ -7,6 +7,7 @@ import {
   animate,
 } from 'framer-motion';
 import { MoveHorizontal, Compass } from 'lucide-react';
+import { BlueprintMeasurements } from './VisualEffects';
 import { BEFORE_AFTER_PRIMARY, BLUEPRINT_TRANSFORMATIONS } from '../data/bisonData';
 import {
   SPRING_REPOSITION,
@@ -16,7 +17,13 @@ import {
   triggerTactilePulse,
 } from '../utils/springs';
 
+const cadStroke = {
+  hidden: { pathLength: 0, opacity: 0 },
+  visible: { pathLength: 1, opacity: 1, transition: { duration: 0.8, ease: 'easeOut' } },
+};
+
 function CadWireframeOverlay({ variant }) {
+  const prefersReduced = useReducedMotion();
   return (
     <div className="bg-blueprint-grid relative h-full w-full overflow-hidden p-6">
       <div className="flex items-center justify-between border-b border-[#C87A32]/30 pb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#E29D52]">
@@ -24,22 +31,26 @@ function CadWireframeOverlay({ variant }) {
         <span>1:25 MM</span>
       </div>
 
-      <svg
+      <motion.svg
         viewBox="0 0 600 380"
         className="mt-3 h-[82%] w-full stroke-[#E29D52]/80"
         fill="none"
         strokeWidth="1.4"
+        initial={prefersReduced ? false : 'hidden'}
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.06 } } }}
       >
         {variant === 0 ? (
           <>
-            <rect x="60" y="35" width="480" height="295" stroke="#FAF7F2" strokeWidth="2" />
-            <line x1="156" y1="35" x2="156" y2="330" />
-            <line x1="252" y1="35" x2="252" y2="330" />
-            <line x1="348" y1="35" x2="348" y2="330" />
-            <line x1="444" y1="35" x2="444" y2="330" />
+            <motion.rect variants={cadStroke} x="60" y="35" width="480" height="295" stroke="#FAF7F2" strokeWidth="2" />
+            <motion.line variants={cadStroke} x1="156" y1="35" x2="156" y2="330" />
+            <motion.line variants={cadStroke} x1="252" y1="35" x2="252" y2="330" />
+            <motion.line variants={cadStroke} x1="348" y1="35" x2="348" y2="330" />
+            <motion.line variants={cadStroke} x1="444" y1="35" x2="444" y2="330" />
             <line x1="60" y1="245" x2="540" y2="245" strokeDasharray="6 4" />
             {[170, 182, 194, 206, 218, 230, 242, 362, 374, 386, 398, 410, 422, 434].map((x) => (
-              <line key={x} x1={x} y1="35" x2={x} y2="330" stroke="#C87A32" strokeOpacity="0.45" />
+              <motion.line variants={cadStroke} key={x} x1={x} y1="35" x2={x} y2="330" stroke="#C87A32" strokeOpacity="0.45" />
             ))}
             <text x="255" y="366" fill="#E29D52" fontSize="11" fontFamily="monospace" stroke="none">
               3200 MM SPAN
@@ -47,12 +58,12 @@ function CadWireframeOverlay({ variant }) {
           </>
         ) : (
           <>
-            <rect x="45" y="30" width="510" height="285" stroke="#FAF7F2" strokeWidth="2" />
-            <rect x="65" y="45" width="110" height="250" stroke="#C87A32" />
-            <rect x="185" y="45" width="110" height="250" stroke="#C87A32" />
-            <rect x="305" y="45" width="110" height="250" stroke="#C87A32" />
-            <rect x="425" y="45" width="110" height="250" stroke="#C87A32" />
-            <rect
+            <motion.rect variants={cadStroke} x="45" y="30" width="510" height="285" stroke="#FAF7F2" strokeWidth="2" />
+            <motion.rect variants={cadStroke} x="65" y="45" width="110" height="250" stroke="#C87A32" />
+            <motion.rect variants={cadStroke} x="185" y="45" width="110" height="250" stroke="#C87A32" />
+            <motion.rect variants={cadStroke} x="305" y="45" width="110" height="250" stroke="#C87A32" />
+            <motion.rect variants={cadStroke} x="425" y="45" width="110" height="250" stroke="#C87A32" />
+            <motion.rect variants={cadStroke}
               x="195"
               y="195"
               width="210"
@@ -67,7 +78,7 @@ function CadWireframeOverlay({ variant }) {
             </text>
           </>
         )}
-      </svg>
+      </motion.svg>
     </div>
   );
 }
@@ -181,6 +192,7 @@ function BlueprintRevealCard({ item, index }) {
         <GpuSplitLayer percentMV={percentMV}>
           <img src={item.image} alt={item.title} className="h-full w-full object-cover" draggable={false} />
         </GpuSplitLayer>
+        <BlueprintMeasurements />
 
         <motion.div
           style={{ left: dividerLeft }}

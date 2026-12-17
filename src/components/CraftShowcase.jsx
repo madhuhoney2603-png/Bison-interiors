@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
+import { WoodPanelReveal } from './VisualEffects';
 import { SPRING_REPOSITION } from '../utils/springs';
 
 const MARQUEE_ITEMS = [
@@ -59,6 +60,7 @@ export default function CraftShowcase() {
               alt="Bison Workshop Chisel Joinery"
               className="h-full w-full object-cover will-change-transform"
             />
+            <WoodPanelReveal />
           </motion.div>
         </div>
 

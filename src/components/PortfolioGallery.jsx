@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { WoodPanelReveal, tiltPortfolioCard, resetPortfolioCard } from './VisualEffects';
 import { PORTFOLIO_ITEMS } from '../data/bisonData';
 import {
   SPRING_REPOSITION,
@@ -109,12 +110,31 @@ export default function PortfolioGallery() {
                     : { ...SPRING_REPOSITION, delay: idx * 0.04 }
                 }
                 whileTap={PRESS_TAP}
-                onPointerDown={() => triggerTactilePulse(5)}
+                role="button"
+                tabIndex={0}
+                aria-label={`Preview ${item.title}`}
+                onPointerDown={(event) => {
+                  triggerTactilePulse(5);
+                  if (!prefersReduced) tiltPortfolioCard(event);
+                }}
+                onPointerMove={(event) => {
+                  if (!prefersReduced && event.pointerType !== 'touch') tiltPortfolioCard(event);
+                }}
+                onPointerLeave={resetPortfolioCard}
+                onPointerUp={resetPortfolioCard}
+                onPointerCancel={resetPortfolioCard}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    setLightboxItem(item);
+                  }
+                }}
                 onClick={() => setLightboxItem(item)}
-                className={`group relative cursor-pointer overflow-hidden rounded-3xl border border-white/10 bg-[#17120E] will-change-transform ${
+                className={`group bison-portfolio-card cursor-pointer will-change-transform ${
                   idx === 0 && activeCategory === 'All' ? 'md:col-span-2 lg:col-span-2' : ''
                 }`}
               >
+                <div className="bison-tilt-surface h-full overflow-hidden rounded-3xl border border-white/10 bg-[#17120E]">
                 <div
                   className={`relative overflow-hidden ${
                     idx === 0 && activeCategory === 'All' ? 'aspect-[16/9]' : 'aspect-[4/3]'
@@ -126,12 +146,14 @@ export default function PortfolioGallery() {
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B0907]/90 via-transparent to-transparent" />
+                  <WoodPanelReveal />
+                  <div className="bison-card-glare" aria-hidden="true" />
 
-                  <div className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center theme-photo rounded-full bg-[#0B0907]/80 text-[#E29D52] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                  <div className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center theme-photo rounded-full bg-[#0B0907]/80 text-[#E29D52] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     <Maximize2 className="h-4 w-4" />
                   </div>
 
-                  <div className="theme-photo absolute bottom-0 left-0 right-0 p-5">
+                  <div className="theme-photo absolute bottom-0 left-0 right-0 z-10 p-5">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E29D52]">
                       {item.category}
                     </span>
@@ -139,6 +161,7 @@ export default function PortfolioGallery() {
                       {item.title}
                     </h3>
                   </div>
+                </div>
                 </div>
               </motion.div>
             ))}
