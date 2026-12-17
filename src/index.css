@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #0b0907;
+    --bg-secondary: #14100d;
+    --bg-card: #1a1511;
+    --accent-teak: #c87a32;
+    --accent-amber: #e29d52;
+    --accent-silver: #c9c3b8;
+    --text-cream: #f5efe6;
+    --text-muted: #a69d91;
+  }
+
+  html {
+    background-color: #0b0907;
+    color: #f5efe6;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(200, 122, 50, 0.08), transparent 38%),
+      radial-gradient(circle at 85% 30%, rgba(140, 78, 25, 0.06), transparent 42%);
+  }
+
+  /* Principle 15: Tighter tracking and line-height as type grows */
+  h1,
+  .type-display-xl {
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+
+  h2,
+  .type-display-lg {
+    letter-spacing: -0.028em;
+    line-height: 1.06;
+  }
+
+  h3 {
+    letter-spacing: -0.018em;
+    line-height: 1.18;
+  }
+}
+
+.font-display {
+  font-family: 'Outfit', 'Inter', sans-serif;
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Principle 12: One translucent glass layer, blur(20px) saturate(180%) */
+.glass-obsidian {
+  background-color: rgba(14, 15, 20, 0.78);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Principle 1: Immediate touch-down / pointer-down feedback (scale 0.97 in 100ms) */
+.pressable {
+  transition: transform 100ms cubic-bezier(0.2, 0, 0, 1);
+  transform-origin: center;
+  will-change: transform;
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* Subtle architectural blueprint grid */
+.bg-blueprint-grid {
+  background-color: #0f1318;
+  background-image:
+    linear-gradient(to right, rgba(200, 122, 50, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 122, 50, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+}
+
+/* Subtle wood grain linear texture overlay */
+.wood-grain-overlay {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(200, 122, 50, 0.03) 0px,
+    rgba(200, 122, 50, 0.03) 2px,
+    transparent 2px,
+    transparent 14px
+  );
+}
+
+/* Principle 14: Respect Reduced Motion & Reduced Transparency */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .pressable {
+    transition: opacity 100ms linear;
+  }
+
+  .pressable:active {
+    transform: none;
+    opacity: 0.82;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-obsidian {
+    background-color: #111217;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0907;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a2b1e;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c87a32;
+}
