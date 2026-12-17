@@ -12,7 +12,9 @@ import Footer from './components/Footer';
 import OpeningAnimation from './components/OpeningAnimation';
 
 export default function App() {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  const [themeMode, setThemeMode] = useState(() => document.documentElement.dataset.themeMode || 'system');
+  const [systemTheme, setSystemTheme] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const theme = themeMode === 'system' ? systemTheme : themeMode;
   const [showIntro, setShowIntro] = useState(() =>
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
     (!window.location.hash || window.location.hash === '#hero')
@@ -20,14 +22,26 @@ export default function App() {
   const finishIntro = useCallback(() => setShowIntro(false), []);
 
   useLayoutEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const update = () => setSystemTheme(media.matches ? 'dark' : 'light');
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem('bison-theme', theme); } catch {}
-  }, [theme]);
+    document.documentElement.dataset.themeMode = themeMode;
+    try {
+      if (themeMode === 'system') localStorage.removeItem('bison-theme-override');
+      else localStorage.setItem('bison-theme-override', themeMode);
+    } catch {}
+  }, [theme, themeMode]);
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#0B0907] text-[#F5EFE6]" inert={showIntro ? true : undefined}>
-        <Navbar theme={theme} onToggleTheme={() => setTheme(prev => prev === 'light' ? 'dark' : 'light')} />
+        <Navbar theme={theme} themeMode={themeMode} onToggleTheme={() => setThemeMode(theme === 'light' ? 'dark' : 'light')} onUseSystemTheme={() => setThemeMode('system')} />
         <main>
           <HeroSection />
           <BeforeAfterScrollSection />

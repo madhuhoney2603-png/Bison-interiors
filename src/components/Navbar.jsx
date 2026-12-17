@@ -4,7 +4,7 @@ import {
   AnimatePresence,
   useReducedMotion,
 } from 'framer-motion';
-import { Phone, Mail, Menu, X, Sun, Moon } from 'lucide-react';
+import { Phone, Mail, Menu, X, Sun, Moon, Monitor } from 'lucide-react';
 import { BRAND } from '../data/bisonData';
 import { SPRING_SHEET, SPRING_UI, PRESS_TAP, triggerTactilePulse } from '../utils/springs';
 
@@ -18,7 +18,7 @@ const NAV_LINKS = [
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar({ theme, onToggleTheme }) {
+export default function Navbar({ theme, themeMode, onToggleTheme, onUseSystemTheme }) {
   const prefersReduced = useReducedMotion();
   const [activeId, setActiveId] = useState('hero');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -117,12 +117,24 @@ export default function Navbar({ theme, onToggleTheme }) {
               onClick={onToggleTheme}
               aria-label="Dark mode"
               aria-pressed={theme === 'dark'}
-              title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              title={themeMode === 'system' ? 'Following device theme; click to override' : theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               className="glass-obsidian flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/12 text-[#F5EFE6] shadow-lg transition-colors hover:border-[#E29D52] focus-visible:outline-2 focus-visible:outline-[#E29D52]"
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </motion.button>
 
+            {themeMode !== 'system' && (
+              <motion.button
+                type="button"
+                whileTap={PRESS_TAP}
+                onClick={onUseSystemTheme}
+                aria-label="Use device theme"
+                title="Use device theme"
+                className="glass-obsidian flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 text-[#F5EFE6] shadow-lg transition-colors hover:border-[#E29D52] focus-visible:outline-2 focus-visible:outline-[#E29D52]"
+              >
+                <Monitor className="h-4 w-4" />
+              </motion.button>
+            )}
             <motion.a
               href={`tel:${BRAND.phoneRaw}`}
               whileTap={PRESS_TAP}
