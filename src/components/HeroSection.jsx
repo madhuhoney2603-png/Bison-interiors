@@ -57,7 +57,7 @@ export default function HeroSection() {
       {/* Parallax Hero Image */}
       <motion.div
         style={{ scale: bgScale, y: bgY }}
-        className="pointer-events-none absolute inset-0 z-0"
+        className="hero-background pointer-events-none absolute inset-0 z-0"
       >
         <img
           src="/images/portfolio/hero-carpentry.jpg"
@@ -72,7 +72,7 @@ export default function HeroSection() {
         style={{ y: textY, opacity: textOpacity }}
         className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8"
       >
-        <div className="lg:col-span-7">
+        <div className="hero-copy lg:col-span-7">
           <motion.div
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -144,7 +144,7 @@ export default function HeroSection() {
           style={prefersReduced ? undefined : { rotateX, rotateY, transformPerspective: 1100 }}
           className="lg:col-span-5"
         >
-          <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#14100D] p-2.5 shadow-[0_30px_80px_rgba(0,0,0,0.75)]">
+          <div className="hero-card relative overflow-hidden rounded-3xl border border-white/15 bg-[#14100D] p-2.5 shadow-[0_30px_80px_rgba(0,0,0,0.75)]">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
               <motion.img
                 src="/images/portfolio/aluminium-partition.jpg"

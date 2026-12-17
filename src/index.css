@@ -154,7 +154,7 @@ html[data-theme="light"] {
   color-scheme: light;
 }
 html[data-theme="dark"] { color-scheme: dark; }
-html[data-theme="light"] #hero { background-color: #0b0907; }
+html[data-theme="light"] #hero { background-color: #f8f3ea; }
 html[data-theme="light"] :is([class~="bg-[#0B0907]"]):where(:not(#hero, #hero *, .theme-photo, .theme-photo *, .bg-blueprint-grid, .bg-blueprint-grid *)) { background-color: #F8F3EA; }
 html[data-theme="light"] :is([class~="bg-[#100C09]"], [class~="bg-[#110D0A]"], [class~="bg-[#120E0B]"]):where(:not(#hero, #hero *, .theme-photo, .theme-photo *, .bg-blueprint-grid, .bg-blueprint-grid *)) { background-color: #F1E9DD; }
 html[data-theme="light"] :is([class~="bg-[#080605]"]):where(:not(#hero, #hero *, .theme-photo, .theme-photo *, .bg-blueprint-grid, .bg-blueprint-grid *)) { background-color: #EAE1D2; }
@@ -184,4 +184,20 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #bea88c; }
 html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: #c87a32; }
 @media (prefers-reduced-transparency: reduce) {
   html[data-theme="light"] .glass-obsidian:where(:not(#hero, #hero *, .theme-photo, .theme-photo *, .bg-blueprint-grid, .bg-blueprint-grid *)):not(.inset-0) { background-color: #fffdf8; }
+}
+
+/* Keep the hero photo, opacity, gradient stops, motion and inset photo shading. */
+html[data-theme="light"] .hero-background [class~="bg-gradient-to-r"] {
+  background-image: linear-gradient(to right, #f8f3ea 0%, rgba(248,243,234,.75) 50%, rgba(248,243,234,.35) 100%);
+}
+html[data-theme="light"] .hero-background [class~="bg-gradient-to-t"] {
+  background-image: linear-gradient(to top, #f8f3ea 0%, transparent 50%, rgba(248,243,234,.55) 100%);
+}
+html[data-theme="light"] .hero-copy [class~="text-[#FAF7F2]"] { color: #2b1d14; }
+html[data-theme="light"] .hero-copy [class~="text-[#CFC6BA]"] { color: #4d392a; }
+html[data-theme="light"] .hero-copy [class~="text-[#E29D52]"] { color: #935117; }
+html[data-theme="light"] .hero-copy .glass-obsidian { background-color: rgba(255,253,248,.88); border-color: rgba(73,47,29,.17); }
+html[data-theme="light"] .hero-card { background-color: #fffdf8; border-color: rgba(73,47,29,.17); }
+@media (prefers-reduced-transparency: reduce) {
+  html[data-theme="light"] .hero-copy .glass-obsidian { background-color: #fffdf8; }
 }
